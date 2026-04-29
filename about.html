@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic document metadata for the about page. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decision Maker | About</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="about">
+  <!-- Shared animated background shapes for a consistent visual identity. -->
+  <div class="bg-orb bg-orb-one"></div>
+  <div class="bg-orb bg-orb-two"></div>
+
+  <!-- Main application shell used across all pages. -->
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html">Decision Maker</a>
+      <nav class="site-nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="wheel.html">Decision Wheel</a>
+        <a class="nav-link" href="random-number.html">Random Number</a>
+        <a class="nav-link active" href="about.html">About</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <span class="theme-toggle-track">
+          <span class="theme-toggle-thumb"></span>
+        </span>
+        <span class="theme-toggle-label">Dark Mode</span>
+      </button>
+    </header>
+
+    <main class="page-content">
+      <!-- About content explains the app features and implementation choices. -->
+      <section class="single-column-layout">
+        <article class="card reveal">
+          <p class="eyebrow">About This App</p>
+          <h1>Decision support without clutter</h1>
+          <p class="info-copy">
+            Decision Maker is a lightweight multi-page web app built with plain HTML, CSS, and JavaScript.
+            It stores your choices locally, renders a spinning decision wheel on canvas, supports quick yes/no
+            and coin flip actions, and includes a random number generator for broader use cases.
+          </p>
+          <div class="info-grid">
+            <div class="info-box">
+              <h2>Core Features</h2>
+              <p>Add and remove choices, save data in localStorage, spin a canvas wheel, generate numbers, and play a sound when results are made.</p>
+            </div>
+            <div class="info-box">
+              <h2>Design Focus</h2>
+              <p>The interface uses a modern card layout, layered backgrounds, smooth reveals, responsive grids, and a persistent dark mode toggle.</p>
+            </div>
+            <div class="info-box">
+              <h2>Tech Stack</h2>
+              <p>Everything runs client-side with no framework dependency, which keeps the project easy to host and easy to extend.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Shared application logic is still loaded for theme persistence and common UI setup. -->
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

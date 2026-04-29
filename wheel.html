@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic document metadata for the wheel page. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decision Maker | Wheel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="wheel">
+  <!-- Shared animated background shapes for a consistent visual system. -->
+  <div class="bg-orb bg-orb-one"></div>
+  <div class="bg-orb bg-orb-two"></div>
+
+  <!-- Main application shell used across all pages. -->
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html">Decision Maker</a>
+      <nav class="site-nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link active" href="wheel.html">Decision Wheel</a>
+        <a class="nav-link" href="random-number.html">Random Number</a>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <span class="theme-toggle-track">
+          <span class="theme-toggle-thumb"></span>
+        </span>
+        <span class="theme-toggle-label">Dark Mode</span>
+      </button>
+    </header>
+
+    <main class="page-content">
+      <!-- Dedicated wheel layout for spinning and displaying the result. -->
+      <section class="wheel-layout">
+        <article class="card reveal">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Canvas Wheel</p>
+              <h1>Spin your saved choices</h1>
+            </div>
+            <button class="button button-primary" id="spinWheelButton" type="button">Spin Wheel</button>
+          </div>
+
+          <div class="wheel-stage">
+            <div class="wheel-pointer" aria-hidden="true"></div>
+            <canvas id="decisionWheelCanvas" width="640" height="640" aria-label="Decision wheel"></canvas>
+          </div>
+
+          <div class="result-panel">
+            <p class="result-label">Wheel Result</p>
+            <h2 class="result-value" id="wheelResult">Add choices on the home page to begin</h2>
+            <p class="result-subtext" id="wheelResultSubtext">The wheel uses your saved local choices automatically.</p>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Current Choices</p>
+              <h2>Loaded from localStorage</h2>
+            </div>
+          </div>
+          <ul class="choice-list compact-list" id="wheelChoiceList" aria-live="polite"></ul>
+          <div class="empty-state" id="wheelEmptyState">
+            <p>No saved choices yet. Go to the home page and add a few options first.</p>
+            <a class="button button-secondary" href="index.html">Go to Home</a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Shared app utilities load first, then the wheel-specific logic. -->
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/wheel.js"></script>
+</body>
+</html>

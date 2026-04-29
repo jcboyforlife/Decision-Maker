@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic document metadata for the home page. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decision Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body data-page="home">
+  <!-- Shared animated background shapes for a more polished look. -->
+  <div class="bg-orb bg-orb-one"></div>
+  <div class="bg-orb bg-orb-two"></div>
+
+  <!-- Main application shell used across all pages. -->
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html">Decision Maker</a>
+      <nav class="site-nav">
+        <a class="nav-link active" href="index.html">Home</a>
+        <a class="nav-link" href="wheel.html">Decision Wheel</a>
+        <a class="nav-link" href="random-number.html">Random Number</a>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <span class="theme-toggle-track">
+          <span class="theme-toggle-thumb"></span>
+        </span>
+        <span class="theme-toggle-label">Dark Mode</span>
+      </button>
+    </header>
+
+    <main class="page-content">
+      <!-- Hero section introduces the tool and key actions. -->
+      <section class="hero-section card reveal">
+        <div class="hero-copy">
+          <p class="eyebrow">Modern Random Decision App</p>
+          <h1>Pick faster when your options start fighting each other.</h1>
+          <p class="hero-text">
+            Add choices, save them automatically, spin the wheel, flip a coin, ask yes or no,
+            and generate random numbers from a clean responsive interface.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="wheel.html">Open Decision Wheel</a>
+            <a class="button button-secondary" href="#choiceManager">Manage Choices</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <article class="stat-card">
+            <span class="stat-value" id="savedChoicesCount">0</span>
+            <span class="stat-label">Saved Choices</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-value">4</span>
+            <span class="stat-label">Core Pages</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Local Storage Ready</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Main feature grid for managing choices and quick decisions. -->
+      <section class="content-grid">
+        <article class="card reveal" id="choiceManager">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Choice Manager</p>
+              <h2>Add, save, and remove options</h2>
+            </div>
+            <button class="button button-ghost" id="clearChoicesButton" type="button">Clear All</button>
+          </div>
+
+          <form class="choice-form" id="choiceForm">
+            <label class="sr-only" for="choiceInput">Enter a new choice</label>
+            <input id="choiceInput" name="choice" type="text" maxlength="60" placeholder="Type a choice and press add" autocomplete="off">
+            <button class="button button-primary" type="submit">Add Choice</button>
+          </form>
+
+          <p class="helper-text">Your list is saved automatically in localStorage.</p>
+
+          <ul class="choice-list" id="choiceList" aria-live="polite"></ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Quick Decisions</p>
+              <h2>Let chance do the talking</h2>
+            </div>
+          </div>
+
+          <div class="decision-tools">
+            <button class="tool-button" id="randomChoiceButton" type="button">
+              <span class="tool-title">Random Choice</span>
+              <span class="tool-copy">Pick one saved option instantly.</span>
+            </button>
+            <button class="tool-button" id="yesNoButton" type="button">
+              <span class="tool-title">Yes / No</span>
+              <span class="tool-copy">Get a simple binary answer.</span>
+            </button>
+            <button class="tool-button" id="coinFlipButton" type="button">
+              <span class="tool-title">Coin Flip</span>
+              <span class="tool-copy">Heads or tails, no hesitation.</span>
+            </button>
+          </div>
+
+          <div class="result-panel" id="decisionResultPanel">
+            <p class="result-label">Latest Result</p>
+            <h3 class="result-value" id="decisionResult">Waiting for your next move</h3>
+            <p class="result-subtext" id="decisionResultSubtext">Use any decision tool above to generate a result.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Shared application logic for theme, storage, and home page actions. -->
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

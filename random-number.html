@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic document metadata for the random number page. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decision Maker | Random Number</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="random-number">
+  <!-- Shared animated background shapes for a consistent visual system. -->
+  <div class="bg-orb bg-orb-one"></div>
+  <div class="bg-orb bg-orb-two"></div>
+
+  <!-- Main application shell used across all pages. -->
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html">Decision Maker</a>
+      <nav class="site-nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="wheel.html">Decision Wheel</a>
+        <a class="nav-link active" href="random-number.html">Random Number</a>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <span class="theme-toggle-track">
+          <span class="theme-toggle-thumb"></span>
+        </span>
+        <span class="theme-toggle-label">Dark Mode</span>
+      </button>
+    </header>
+
+    <main class="page-content">
+      <!-- Number generator form gives users control over min and max values. -->
+      <section class="single-column-layout">
+        <article class="card reveal">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">Random Number Generator</p>
+              <h1>Generate a number in any range</h1>
+            </div>
+          </div>
+
+          <form class="number-form" id="numberForm">
+            <div class="field-group">
+              <label for="minNumber">Minimum</label>
+              <input id="minNumber" name="minNumber" type="number" value="1">
+            </div>
+            <div class="field-group">
+              <label for="maxNumber">Maximum</label>
+              <input id="maxNumber" name="maxNumber" type="number" value="100">
+            </div>
+            <button class="button button-primary" type="submit">Generate Number</button>
+          </form>
+
+          <div class="result-panel number-panel">
+            <p class="result-label">Generated Number</p>
+            <h2 class="result-value giant-value" id="numberResult">-</h2>
+            <p class="result-subtext" id="numberResultSubtext">Choose a minimum and maximum value, then generate.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Shared utilities load first, then the number generator logic. -->
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/random-number.js"></script>
+</body>
+</html>
